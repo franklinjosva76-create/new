@@ -1,0 +1,43 @@
+# KarikalanAI v3.2 — Dependencies
+# Install: pip install -r requirements.txt
+# Tested on Python 3.11 (local) and Python 3.14 (Streamlit Cloud)
+
+# ── Core ──────────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+
+# ── Protobuf — MUST be >=5.29.0 for Python 3.14 (Streamlit Cloud) ──────────
+# protobuf 4.x ships a C extension that crashes on Python 3.14 with:
+#   TypeError: Metaclasses with custom tp_new are not supported
+# Streamlit itself imports protobuf at startup — crash happens before our
+# app code even runs. protobuf 5.29+ ships 3.14-compatible wheels.
+protobuf>=5.29.0
+
+# ── LLM — Gemini ──────────────────────────────────────────────────────────
+google-genai>=0.3.0
+
+# ── Backend API ───────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# ── HTTP & Scraping ───────────────────────────────────────────────────────
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+urllib3>=2.0.0
+
+# ── Vector Database ───────────────────────────────────────────────────────
+# Pinned <0.7.0: chromadb >=0.7 pulls opentelemetry-exporter-otlp-proto-grpc
+# which conflicts with protobuf >=5 on Python 3.14.
+chromadb>=0.5.0,<0.7.0
+
+# ── Data / Utils ──────────────────────────────────────────────────────────
+pydantic>=2.0.0
+
+# ── Crawl4AI (Tier-1 free scraper) ────────────────────────────────────────
+# [FIX] crawl4ai==0.4.248 does NOT EXIST on PyPI — that version was never
+# released. The package jumped from 0.3.x directly to 0.5.x.
+# Using 0.3.74 (last stable pre-rewrite) which has the same AsyncWebCrawler
+# API and zero binary build dependencies.
+# Install Playwright separately after: crawl4ai-setup
+crawl4ai==0.3.74
